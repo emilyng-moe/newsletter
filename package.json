@@ -1,7 +1,7 @@
 {
   "name": "ctrl-shift",
   "version": "1.0.0",
-  "description": "ctrl+shift — MOE Service Wing's AI newsletter, a static 6-page site (Home, Frequency, Launchpad, Think Tank, Toolbox, In the Field) deployed via GitHub Pages.",
+  "description": "ctrl+shift — MOE Service Wing's AI newsletter, a static 6-page site (Home, Frequency, Launchpad, Think Tank, Rethink Work, In the Field) deployed via GitHub Pages.",
   "private": true,
   "homepage": "https://emilyng-moe.github.io/ctrl-shift/",
   "repository": {

@@ -1282,6 +1282,15 @@
 .light .mode-tbc { color: #5B6B85; }
 .light .chip-note, .light .rename-note { color: #8A5A00; background: rgba(255,200,50,0.2); border-color: rgba(200,140,0,0.4); }
 .light .rename-note strong { color: #8A5A00; }
+    /* ─── MOBILE NAV: show page links as a scrollable row ─── */
+    @media (max-width: 640px) {
+      .topbar { padding: 12px 0 8px; }
+      .topbar-inner { flex-wrap: wrap; gap: 10px; }
+      .topbar-nav { display: flex; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 4px; flex-shrink: 0; }
+      .topbar-nav::-webkit-scrollbar { display: none; }
+      .topbar-nav li { flex: 0 0 auto; }
+      .topbar-nav a { padding: 8px 14px; font-size: 0.82rem; }
+    }
 </style>
 </head>
 <body data-page="home">
@@ -1312,7 +1321,7 @@
       <li><a href="frequency.html" data-page="frequency">📡 Frequency</a></li>
       <li><a href="launchpad.html" data-page="launchpad">🚀 Launchpad</a></li>
       <li><a href="think-tank.html" data-page="think-tank">💡 Think Tank</a></li>
-      <li><a href="workedit.html" data-page="toolbox">🧰 Work Edit</a></li>
+      <li><a href="rethink-work.html" data-page="toolbox">🧰 Rethink Work</a></li>
       <li><a href="in-the-field.html" data-page="in-the-field">💬 In the Field</a></li>
     </ul>
   </div>
@@ -1458,11 +1467,11 @@
         <svg class="journey-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
 
-      <a href="workedit.html" class="journey-stop reveal">
+      <a href="rethink-work.html" class="journey-stop reveal">
         <div class="journey-num">04</div>
         <div class="journey-icon" aria-hidden="true">🧰</div>
         <div class="journey-info">
-          <h3>Work Edit</h3>
+          <h3>Rethink Work</h3>
           <p>Everyday work challenges, and what AI could make possible.</p>
         </div>
         <svg class="journey-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1491,7 +1500,7 @@
       <li><a href="frequency.html">Frequency</a></li>
       <li><a href="launchpad.html">Launchpad</a></li>
       <li><a href="think-tank.html">Think Tank</a></li>
-      <li><a href="workedit.html">Work Edit</a></li>
+      <li><a href="rethink-work.html">Rethink Work</a></li>
       <li><a href="in-the-field.html">In the Field</a></li>
     </ul>
     <p class="footer-copy">© 2026 MOE Digital Excellence &amp; Products Division (DXD)</p>
@@ -1604,9 +1613,9 @@
 
   /* ─── CTRL+SHIFT: press the shortcut, jump to the next stop ── */
   (function () {
-    const journey = ['index.html', 'frequency.html', 'launchpad.html', 'think-tank.html', 'workedit.html', 'in-the-field.html'];
-    const labels = { 'index.html': 'Home', 'frequency.html': 'Frequency', 'launchpad.html': 'Launchpad', 'think-tank.html': 'Think Tank', 'workedit.html': 'Work Edit', 'in-the-field.html': 'In the Field' };
-    const pageMap = { home: 'index.html', frequency: 'frequency.html', launchpad: 'launchpad.html', 'think-tank': 'think-tank.html', toolbox: 'workedit.html', 'in-the-field': 'in-the-field.html' };
+    const journey = ['index.html', 'frequency.html', 'launchpad.html', 'think-tank.html', 'rethink-work.html', 'in-the-field.html'];
+    const labels = { 'index.html': 'Home', 'frequency.html': 'Frequency', 'launchpad.html': 'Launchpad', 'think-tank.html': 'Think Tank', 'rethink-work.html': 'Rethink Work', 'in-the-field.html': 'In the Field' };
+    const pageMap = { home: 'index.html', frequency: 'frequency.html', launchpad: 'launchpad.html', 'think-tank': 'think-tank.html', toolbox: 'rethink-work.html', 'in-the-field': 'in-the-field.html' };
     const currentFile = pageMap[document.body.dataset.page] || 'index.html';
     const nextFile = journey[(journey.indexOf(currentFile) + 1) % journey.length];
 
@@ -1664,5 +1673,15 @@
   });
 </script>
 
+<script>
+  (function () {
+    function reveal() {
+      var nav = document.querySelector('.topbar-nav'); if (!nav) return;
+      var a = nav.querySelector('a.active'); if (!a) return;
+      nav.scrollLeft = Math.max(0, a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2);
+    }
+    window.addEventListener('load', function () { setTimeout(reveal, 50); });
+  })();
+</script>
 </body>
 </html>

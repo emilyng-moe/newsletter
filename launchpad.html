@@ -187,6 +187,15 @@
 .light .mode-tbc { color: #5B6B85; }
 .light .chip-note, .light .rename-note { color: #8A5A00; background: rgba(255,200,50,0.2); border-color: rgba(200,140,0,0.4); }
 .light .rename-note strong { color: #8A5A00; }
+    /* ─── MOBILE NAV: show page links as a scrollable row ─── */
+    @media (max-width: 640px) {
+      .topbar { padding: 12px 0 8px; }
+      .topbar-inner { flex-wrap: wrap; gap: 10px; }
+      .topbar-nav { display: flex; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 4px; flex-shrink: 0; }
+      .topbar-nav::-webkit-scrollbar { display: none; }
+      .topbar-nav li { flex: 0 0 auto; }
+      .topbar-nav a { padding: 8px 14px; font-size: 0.82rem; }
+    }
 </style>
 </head>
 <body data-page="launchpad">
@@ -217,7 +226,7 @@
       <li><a href="frequency.html" data-page="frequency">📡 Frequency</a></li>
       <li><a href="launchpad.html" data-page="launchpad">🚀 Launchpad</a></li>
       <li><a href="think-tank.html" data-page="think-tank">💡 Think Tank</a></li>
-      <li><a href="workedit.html" data-page="toolbox">🧰 Work Edit</a></li>
+      <li><a href="rethink-work.html" data-page="toolbox">🧰 Rethink Work</a></li>
       <li><a href="in-the-field.html" data-page="in-the-field">💬 In the Field</a></li>
     </ul>
   </div>
@@ -243,35 +252,6 @@
       <p class="section-desc">Click through to join an online session, or click the card to save it to your calendar.</p>
     </div>
     <div class="events-list">
-
-      <h3 class="month-heading">November 2026</h3>
-      <div class="card event-card" role="button" tabindex="0" aria-label="Add Copilot Agent Build Workshop to calendar" onclick="addToCalendar('https://outlook.office.com/calendar/action/compose?subject=Copilot%20Agent%20Build%20Workshop&startdt=2026-11-24T14:00:00&enddt=2026-11-24T17:00:00&body=Copilot%20Agent%20Build%20Workshop.%20Venue%3A%20Microsoft%20Office.')" onkeydown="if(event.key==='Enter'){this.click();}">
-        <div class="event-date-box">
-          <div class="weekday">TUE</div>
-          <div class="day">24</div>
-          <div class="month">NOV</div>
-        </div>
-        <div class="event-info">
-          <span class="event-mode mode-inperson">📍 In-Person</span> <span class="event-mode mode-champ">⭐ For AI Champions</span>
-          <h3>Copilot Agent Build Workshop</h3>
-          <p>Microsoft Office · 2:00 – 5:00 PM</p>
-        </div>
-        <a href="https://go.gov.sg/moecopilotforaichampions" target="_blank" rel="noopener" class="event-badge badge-open" onclick="event.stopPropagation()" aria-label="🔗 Register: Copilot Agent Build Workshop">🔗 Register ↗</a>
-      </div>
-
-      <div class="card event-card" role="button" tabindex="0" aria-label="Add Copilot Accelerate Workshop to calendar" onclick="addToCalendar('https://outlook.office.com/calendar/action/compose?subject=Copilot%20Accelerate%20Workshop&startdt=2026-11-26T09:00:00&enddt=2026-11-26T12:00:00&body=Copilot%20Accelerate%20Workshop.%20Venue%3A%20MOE%20Buona%20Vista%2C%20Level%2024%20Function%20Room.')" onkeydown="if(event.key==='Enter'){this.click();}">
-        <div class="event-date-box">
-          <div class="weekday">THU</div>
-          <div class="day">26</div>
-          <div class="month">NOV</div>
-        </div>
-        <div class="event-info">
-          <span class="event-mode mode-inperson">📍 In-Person</span> <span class="event-mode mode-champ">⭐ For AI Champions</span>
-          <h3>Copilot Accelerate Workshop</h3>
-          <p>MOE Buona Vista, Level 24 Function Room · 9:00 AM – 12:00 PM</p>
-        </div>
-        <a href="https://go.gov.sg/moecopilotforaichampions" target="_blank" rel="noopener" class="event-badge badge-open" onclick="event.stopPropagation()" aria-label="🔗 Register: Copilot Accelerate Workshop">🔗 Register ↗</a>
-      </div>
 
       <h3 class="month-heading">December 2026</h3>
       <div class="card event-card no-badge" role="button" tabindex="0" aria-label="Add EAS Learning Fest 2026 to calendar" onclick="addToCalendar('https://outlook.office.com/calendar/action/compose?subject=EAS%20Learning%20Fest%202026&startdt=2026-12-01T09:00:00&enddt=2026-12-01T17:00:00&body=EAS%20Learning%20Fest%202026.%20Venue%3A%20River%20Valley%20High%20School.')" onkeydown="if(event.key==='Enter'){this.click();}">
@@ -368,7 +348,7 @@
       <li><a href="frequency.html">Frequency</a></li>
       <li><a href="launchpad.html">Launchpad</a></li>
       <li><a href="think-tank.html">Think Tank</a></li>
-      <li><a href="workedit.html">Work Edit</a></li>
+      <li><a href="rethink-work.html">Rethink Work</a></li>
       <li><a href="in-the-field.html">In the Field</a></li>
     </ul>
     <p class="footer-copy">© 2026 MOE Digital Excellence &amp; Products Division (DXD)</p>
@@ -399,9 +379,9 @@
 
   /* ─── CTRL+SHIFT: press the shortcut, jump to the next stop ── */
   (function () {
-    const journey = ['index.html', 'frequency.html', 'launchpad.html', 'think-tank.html', 'workedit.html', 'in-the-field.html'];
-    const labels = { 'index.html': 'Home', 'frequency.html': 'Frequency', 'launchpad.html': 'Launchpad', 'think-tank.html': 'Think Tank', 'workedit.html': 'Work Edit', 'in-the-field.html': 'In the Field' };
-    const pageMap = { home: 'index.html', frequency: 'frequency.html', launchpad: 'launchpad.html', 'think-tank': 'think-tank.html', toolbox: 'workedit.html', 'in-the-field': 'in-the-field.html' };
+    const journey = ['index.html', 'frequency.html', 'launchpad.html', 'think-tank.html', 'rethink-work.html', 'in-the-field.html'];
+    const labels = { 'index.html': 'Home', 'frequency.html': 'Frequency', 'launchpad.html': 'Launchpad', 'think-tank.html': 'Think Tank', 'rethink-work.html': 'Rethink Work', 'in-the-field.html': 'In the Field' };
+    const pageMap = { home: 'index.html', frequency: 'frequency.html', launchpad: 'launchpad.html', 'think-tank': 'think-tank.html', toolbox: 'rethink-work.html', 'in-the-field': 'in-the-field.html' };
     const currentFile = pageMap[document.body.dataset.page] || 'index.html';
     const nextFile = journey[(journey.indexOf(currentFile) + 1) % journey.length];
 
@@ -459,5 +439,15 @@
   });
 </script>
 
+<script>
+  (function () {
+    function reveal() {
+      var nav = document.querySelector('.topbar-nav'); if (!nav) return;
+      var a = nav.querySelector('a.active'); if (!a) return;
+      nav.scrollLeft = Math.max(0, a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2);
+    }
+    window.addEventListener('load', function () { setTimeout(reveal, 50); });
+  })();
+</script>
 </body>
 </html>
